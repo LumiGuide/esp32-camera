@@ -175,11 +175,11 @@ static esp_err_t camera_probe(const camera_config_t *config, camera_model_t *out
         if (slv_addr == 0) {
             CAMERA_DISABLE_OUT_CLOCK();
             return ESP_ERR_NOT_FOUND;
+        } else {
+            ESP_LOGI(TAG, "Detected camera at address=0x%02x", slv_addr);
         }
     }
 
-
-    ESP_LOGI(TAG, "Detected camera at address=0x%02x", slv_addr);
     s_state->sensor.slv_addr = slv_addr;
     s_state->sensor.xclk_freq_hz = config->xclk_freq_hz;
 
