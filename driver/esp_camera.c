@@ -289,7 +289,8 @@ esp_err_t esp_camera_deinit()
     
     CAMERA_DISABLE_OUT_CLOCK();
     if (s_state) {
-        SCCB_Deinit();
+        // For our fork we do not deinit I2C as we use the same bus for other peripherals
+        // SCCB_Deinit();
 
         free(s_state);
         s_state = NULL;
