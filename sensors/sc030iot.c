@@ -328,6 +328,8 @@ int sc030iot_init(sensor_t *sensor)
     sensor->get_reg = get_reg;
     sensor->set_reg = set_reg;
     sensor->set_xclk = set_xclk;
+
+    sensor->deinit = NULL;
     
     ESP_LOGD(TAG, "sc030iot Attached");
 

@@ -247,7 +247,7 @@ static int set_pll(sensor_t *sensor, bool bypass, uint8_t multiplier, uint8_t sy
 
 static int set_ae_level(sensor_t *sensor, int level);
 
-static int reset(sensor_t *sensor)
+static int deinit(sensor_t *sensor)
 {
     //dump_regs(sensor);
     vTaskDelay(100 / portTICK_PERIOD_MS);
@@ -258,6 +258,16 @@ static int reset(sensor_t *sensor)
         ESP_LOGE(TAG, "Software Reset FAILED!");
         return ret;
     }
+    return 0;
+}
+
+static int reset(sensor_t *sensor)
+{
+    int ret = deinit(sensor);
+    if (ret) {
+        return ret;
+    }
+
     vTaskDelay(100 / portTICK_PERIOD_MS);
     ret = write_regs(sensor->slv_addr, sensor_default_regs);
     if (ret == 0) {
@@ -1126,5 +1136,7 @@ int ov5640_init(sensor_t *sensor)
     sensor->set_res_raw = set_res_raw;
     sensor->set_pll = _set_pll;
     sensor->set_xclk = set_xclk;
+
+    sensor->deinit = deinit;
     return 0;
 }

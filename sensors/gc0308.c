@@ -467,6 +467,8 @@ int gc0308_init(sensor_t *sensor)
     sensor->set_pll = NULL;
     sensor->set_xclk = NULL;
 
+    sensor->deinit = NULL;
+
     ESP_LOGD(TAG, "GC0308 Attached");
     return 0;
 }

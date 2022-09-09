@@ -347,6 +347,10 @@ esp_err_t esp_camera_deinit()
     esp_err_t ret = cam_deinit();
     CAMERA_DISABLE_OUT_CLOCK();
     if (s_state) {
+        if (s_state->sensor.deinit) {
+            s_state->sensor.deinit(&s_state->sensor);
+        }
+
         SCCB_Deinit();
 
         free(s_state);

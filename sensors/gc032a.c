@@ -386,6 +386,8 @@ int gc032a_init(sensor_t *sensor)
     sensor->set_pll = NULL;
     sensor->set_xclk = NULL;
 
+    sensor->deinit = NULL;
+
     ESP_LOGD(TAG, "GC032A Attached");
     return 0;
 }

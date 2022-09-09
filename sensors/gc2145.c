@@ -472,6 +472,8 @@ int gc2145_init(sensor_t *sensor)
     sensor->set_pll = NULL;
     sensor->set_xclk = NULL;
 
+    sensor->deinit = NULL;
+
     ESP_LOGD(TAG, "GC2145 Attached");
     return 0;
 }

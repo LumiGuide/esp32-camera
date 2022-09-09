@@ -405,6 +405,8 @@ int bf20a6_init(sensor_t *sensor)
     sensor->set_pll = NULL;
     sensor->set_xclk = NULL;
 
+    sensor->deinit = NULL;
+
     ESP_LOGD(TAG, "BF20A6 Attached");
     return 0;
 }
